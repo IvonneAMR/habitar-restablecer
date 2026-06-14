@@ -2,7 +2,13 @@
 <html>
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Redirigiendo a HabiTAR...</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 40px; background-color: #F3EDF7; }
+    .btn { background-color: #6750A4; color: white; padding: 14px 32px; border-radius: 50px; text-decoration: none; font-size: 16px; display: inline-block; margin-top: 20px; }
+    p { color: #49454F; }
+  </style>
   <script>
     window.onload = function () {
       const hash = window.location.hash.substring(1);
@@ -13,14 +19,33 @@
 
       if (type === 'recovery' && accessToken) {
         const deeplink = `habitar://reset-password?access_token=${accessToken}&refresh_token=${refreshToken}&type=recovery`;
+        
+        // Intentar abrir automáticamente
         window.location.href = deeplink;
+
+        // Si no abre, mostrar botón manual después de 2 segundos
+        setTimeout(function() {
+          document.getElementById('btn').href = deeplink;
+          document.getElementById('contenido').style.display = 'block';
+        }, 2000);
+      } else {
+        document.getElementById('error').style.display = 'block';
       }
     };
   </script>
 </head>
 <body>
-  <p style="font-family:Arial; text-align:center; margin-top:40px;">
-    Redirigiendo a HabiTAR...
-  </p>
+  <h2 style="color:#6750A4;">HabiTAR</h2>
+  
+  <div id="contenido" style="display:none;">
+    <p>Si la app no se abrió automáticamente, toca el botón:</p>
+    <a id="btn" href="#" class="btn">Abrir HabiTAR</a>
+  </div>
+
+  <div id="error" style="display:none;">
+    <p style="color:red;">El enlace no es válido o ha expirado.</p>
+  </div>
+
+  <p style="color:#79747E; font-size:13px; margin-top:30px;">Redirigiendo a HabiTAR...</p>
 </body>
 </html>
